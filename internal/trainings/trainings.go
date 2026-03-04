@@ -22,33 +22,29 @@ func (t *Training) Parse(datastring string) (err error) {
 	parts := strings.Split(datastring, ",")
 
 	if len(parts) != 3 {
-		return fmt.Errorf("некорректное количество частей данных тренировки")
+		return fmt.Errorf("incorrect number of training data parts. ")
 	}
 
 	steps, err := strconv.Atoi(parts[0])
 
 	if err != nil {
-		return fmt.Errorf("ошибка при конвертации количества шагов: %v", err)
+		return fmt.Errorf("error converting the number of steps: %w", err)
 	}
 	if steps <= 0 {
-		return fmt.Errorf("количество шагов должно быть положительным числом")
+		return fmt.Errorf("the number of steps must be greater than zero. ")
 	}
 
 	duration, err := time.ParseDuration(parts[2])
 
 	if err != nil {
-		return fmt.Errorf("ошибка при конвертации продолжительности: %v", err)
+		return fmt.Errorf("error converting duration: %w", err)
 	}
 	if duration <= 0 {
-		return fmt.Errorf("продолжительность должна быть положительным числом")
+		return fmt.Errorf("the activity time must be greater than zero. ")
 	}
 
 	t.Steps = steps
 	t.Duration = duration
-
-	if parts[1] != "Ходьба" || parts[1] != "Бег" {
-		return fmt.Errorf("неизвестный тип тренировки, тип тренировки должен быть 'Ходьба' или 'Бег'")
-	}
 
 	t.TrainingType = parts[1]
 
@@ -67,17 +63,17 @@ func (t Training) ActionInfo() (string, error) {
 	case "Ходьба":
 		calories, err = spentenergy.WalkingSpentCalories(t.Steps, t.Weight, t.Height, t.Duration)
 		if err != nil {
-			return "", fmt.Errorf("ошибка при расчете сожженных калорий для ходьбы: %v", err)
+			return "", fmt.Errorf("error in calculating calories burned for walking: %w", err)
 		}
 
 	case "Бег":
 		calories, err = spentenergy.RunningSpentCalories(t.Steps, t.Weight, t.Height, t.Duration)
 		if err != nil {
-			return "", fmt.Errorf("ошибка при расчете сожженных калорий для бега: %v", err)
+			return "", fmt.Errorf("error in calculating calories burned for running: %w", err)
 		}
 
 	default:
-		return "", fmt.Errorf("неизвестный тип тренировки: %s", t.TrainingType)
+		return "", fmt.Errorf("unknown training type: %s", t.TrainingType)
 	}
 
 	return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n",

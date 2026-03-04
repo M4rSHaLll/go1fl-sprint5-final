@@ -17,16 +17,16 @@ const (
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	var err error
 	if steps <= 0 {
-		err = fmt.Errorf("количество шагов не может быть меньше 0. ")
+		err = fmt.Errorf("the number of steps must be greater than zero. ")
 	}
 	if weight <= 0 {
-		err = errors.Join(err, fmt.Errorf("вес не может быть меньше 0. "))
+		err = errors.Join(err, fmt.Errorf("the weight must be greater than zero. "))
 	}
 	if height <= 0 {
-		err = errors.Join(err, fmt.Errorf("рост не может быть меньше 0. "))
+		err = errors.Join(err, fmt.Errorf("growth must be greater than zero. "))
 	}
 	if duration.Minutes() <= 0 {
-		err = errors.Join(err, fmt.Errorf("время активности не может быть меньше или равно 0. "))
+		err = errors.Join(err, fmt.Errorf("the activity time must be greater than zero. "))
 	}
 	if err != nil {
 		return 0, err
@@ -40,16 +40,16 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	var err error
 	if steps <= 0 {
-		err = fmt.Errorf("количество шагов не может быть меньше 0. ")
+		err = fmt.Errorf("the number of steps must be greater than zero. ")
 	}
 	if weight <= 0 {
-		err = errors.Join(err, fmt.Errorf("вес не может быть меньше или равен 0. "))
+		err = errors.Join(err, fmt.Errorf("the weight must be greater than zero. "))
 	}
 	if height <= 0 {
-		err = errors.Join(err, fmt.Errorf("рост не может быть меньше или равен 0. "))
+		err = errors.Join(err, fmt.Errorf("growth must be greater than zero. "))
 	}
 	if duration.Minutes() <= 0 {
-		err = errors.Join(err, fmt.Errorf("время активности не может быть меньше или равно 0. "))
+		err = errors.Join(err, fmt.Errorf("the activity time must be greater than zero. "))
 	}
 	if err != nil {
 		return 0, err
